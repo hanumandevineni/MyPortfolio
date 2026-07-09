@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hanuman Devineni — Microsoft Fabric Data Architect | datadev.in</title>
+<meta name="description" content="Hanuman Devineni — Microsoft Fabric Data Architect and Enterprise Data Platform Lead with 17+ years modernizing data platforms across Fabric, Azure Synapse, ADF, and SQL Server.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0D1826;
+  --ink-2:#132840;
+  --ink-3:#1B3350;
+  --paper:#F4F7F9;
+  --card:#FFFFFF;
+  --teal:#0FA396;
+  --teal-bright:#2BDCC9;
+  --bronze:#B0793F;
+  --silver:#9FACBC;
+  --gold:#D9A83E;
+  --text:#22303F;
+  --muted:#5C6B7A;
+  --line:#DCE4EA;
+  --line-dark:rgba(155,190,220,.16);
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  font-family:'IBM Plex Sans',system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--text);
+  line-height:1.6;
+  font-size:16.5px;
+}
+h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.15;color:var(--ink)}
+a{color:var(--teal);text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+.mono{font-family:'IBM Plex Mono',monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(13,24,38,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-dark);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:'IBM Plex Mono',monospace;font-size:15px;letter-spacing:.06em;color:#EAF2F7;font-weight:500}
+.brand b{color:var(--teal-bright);font-weight:500}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{color:#B9C7D4;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--teal-bright)}
+.nav-cta{background:var(--teal);color:#fff!important;padding:8px 16px;border-radius:8px;font-weight:600}
+.nav-cta:hover{background:var(--teal-bright);color:var(--ink)!important}
+@media(max-width:760px){.nav-links li:not(:last-child){display:none}}
+
+/* ---------- hero ---------- */
+.hero{
+  background:
+    radial-gradient(900px 420px at 80% -10%, rgba(43,220,201,.14), transparent 60%),
+    linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
+  color:#D7E3EC;
+  padding:88px 0 0;
+  overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-bottom:72px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.14em;
+  color:var(--teal-bright);text-transform:uppercase;margin-bottom:18px;display:block;
+}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.4rem);color:#fff;font-weight:700;margin-bottom:10px}
+.hero .role{font-family:'Sora',sans-serif;font-size:clamp(1.05rem,2vw,1.3rem);color:var(--teal-bright);font-weight:600;margin-bottom:20px}
+.hero p.lede{font-size:1.05rem;color:#AEBFCD;max-width:52ch;margin-bottom:30px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.btn{display:inline-block;padding:13px 24px;border-radius:10px;font-weight:600;font-size:15px;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-bright);color:var(--ink)}
+.btn-ghost{border:1px solid rgba(190,215,232,.35);color:#DCE8F0}
+.btn-ghost:hover{border-color:var(--teal-bright);color:var(--teal-bright)}
+.stats{display:flex;gap:38px;flex-wrap:wrap}
+.stat .num{font-family:'Sora',sans-serif;font-size:1.9rem;font-weight:700;color:#fff}
+.stat .num span{color:var(--teal-bright)}
+.stat .lbl{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8FA3B4;letter-spacing:.05em;text-transform:uppercase}
+
+/* lineage diagram */
+.lineage{width:100%;height:auto;display:block}
+.lineage text{font-family:'IBM Plex Mono',monospace}
+.flow{stroke-dasharray:6 8;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.node-pulse{animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* ---------- sections ---------- */
+section{padding:88px 0}
+.sec-head{margin-bottom:48px;max-width:640px}
+.sec-head .eyebrow{color:var(--teal)}
+.sec-head h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700}
+.sec-head p{color:var(--muted);margin-top:12px}
+
+/* capabilities */
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:980px){.cap-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.cap-grid{grid-template-columns:1fr}}
+.cap{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px;transition:transform .18s,box-shadow .18s;
+}
+.cap:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(13,24,38,.10)}
+.cap .tag{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:10px}
+.cap h3{font-size:1.06rem;margin-bottom:10px}
+.cap p{font-size:.94rem;color:var(--muted)}
+
+/* medallion */
+.medallion{background:var(--ink);color:#C7D5E0}
+.medallion .sec-head h2{color:#fff}
+.medallion .sec-head p{color:#93A6B6}
+.med-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:820px){.med-grid{grid-template-columns:1fr}}
+.med{
+  border-radius:var(--radius);padding:28px 26px;
+  background:var(--ink-2);border:1px solid var(--line-dark);
+  border-top:4px solid var(--m);
+}
+.med .m-label{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--m);margin-bottom:12px;display:block}
+.med h3{color:#fff;font-size:1.1rem;margin-bottom:10px}
+.med p{font-size:.94rem;color:#9DB0C0}
+.med.bronze{--m:var(--bronze)}
+.med.silver{--m:var(--silver)}
+.med.gold{--m:var(--gold)}
+.med-note{margin-top:34px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#7E93A6;text-align:center}
+.med-note b{color:var(--teal-bright);font-weight:500}
+
+/* experience */
+.timeline{position:relative;margin-left:10px}
+.timeline::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--teal),var(--line))}
+.job{position:relative;padding:0 0 52px 36px}
+.job:last-child{padding-bottom:0}
+.job::before{
+  content:"";position:absolute;left:-7px;top:6px;width:16px;height:16px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--teal);
+}
+.job .dates{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px}
+.job h3{font-size:1.2rem;margin-bottom:2px}
+.job .org{font-weight:600;color:var(--muted);font-size:.95rem;margin-bottom:14px}
+.job ul{list-style:none}
+.job li{position:relative;padding-left:20px;margin-bottom:9px;color:var(--text);font-size:.96rem}
+.job li::before{content:"▸";position:absolute;left:0;color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-family:'IBM Plex Mono',monospace;font-size:11.5px;background:#E8F0F2;color:#31555C;border:1px solid #D2E2E4;border-radius:999px;padding:4px 11px}
+
+/* certs */
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:720px){.cert-grid{grid-template-columns:1fr}}
+.cert{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:22px 24px}
+.cert .mono{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.cert h3{font-size:1.02rem;margin-top:6px}
+
+/* contact */
+.contact{background:linear-gradient(180deg,var(--ink-2),var(--ink));color:#C9D7E2;text-align:center}
+.contact h2{color:#fff;font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:14px}
+.contact p{color:#98ABBB;max-width:52ch;margin:0 auto 32px}
+.contact-row{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.contact .mono-line{font-family:'IBM Plex Mono',monospace;font-size:14px;color:#8FA3B4}
+.contact .mono-line a{color:var(--teal-bright)}
+
+footer{background:var(--ink);border-top:1px solid var(--line-dark);padding:26px 0;text-align:center}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#6E8396}
+footer b{color:var(--teal-bright);font-weight:500}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <span class="brand">data<b>dev</b>.in</span>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a class="nav-cta" href="#contact">Get in touch</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">datadev.in — enterprise data, unified</span>
+      <h1>Hanuman Devineni</h1>
+      <p class="role">Microsoft Fabric Data Architect · Enterprise Data Platform Lead</p>
+      <p class="lede">I design and modernize enterprise data platforms — leading end-to-end Microsoft Fabric adoption, Purview-based governance, and large-scale migrations from legacy ETL to unified analytics.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Start a conversation</a>
+        <a class="btn btn-ghost" href="#experience">View experience</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num">17<span>+</span></div><div class="lbl">Years in data</div></div>
+        <div class="stat"><div class="num">100<span>+</span></div><div class="lbl">Sources governed</div></div>
+        <div class="stat"><div class="num">14<span> TB</span></div><div class="lbl">Largest DB managed</div></div>
+      </div>
+    </div>
+
+    <!-- signature: animated data-lineage map -->
+    <svg class="lineage" viewBox="0 0 520 420" role="img" aria-label="Diagram of data flowing from many sources through pipelines into OneLake and out to analytics">
+      <defs>
+        <linearGradient id="lakeGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2BDCC9"/><stop offset="1" stop-color="#0FA396"/>
+        </linearGradient>
+      </defs>
+      <!-- source nodes -->
+      <g font-size="10.5" fill="#8FA3B4">
+        <g class="node-pulse"><rect x="14" y="42" width="118" height="34" rx="8" fill="#132840" stroke="rgba(155,190,220,.25)"/><text x="73" y="63" text-anchor="middle">SQL / Azure SQL</text></g>
+        <g class="node-pulse" style="animation-delay:.5s"><rect x="14" y="112" width="118" height="34" rx="8" fill="#132840" stroke="rgba(155,190,220,.25)"/><text x="73" y="133" text-anchor="middle">APIs · Files</text></g>
+        <g class="node-pulse" style="animation-delay:1s"><rect x="14" y="182" width="118" height="34" rx="8" fill="#132840" stroke="rgba(155,190,220,.25)"/><text x="73" y="203" text-anchor="middle">Dataverse · S3</text></g>
+        <g class="node-pulse" style="animation-delay:1.5s"><rect x="14" y="252" width="118" height="34" rx="8" fill="#132840" stroke="rgba(155,190,220,.25)"/><text x="73" y="273" text-anchor="middle">On-prem systems</text></g>
+      </g>
+      <!-- flow lines to lake -->
+      <g stroke="#2BDCC9" stroke-width="1.6" fill="none" opacity=".8">
+        <path class="flow" d="M132 59 C 210 59 210 165 268 165"/>
+        <path class="flow" d="M132 129 C 200 129 205 165 268 168"/>
+        <path class="flow" d="M132 199 C 200 199 205 175 268 172"/>
+        <path class="flow" d="M132 269 C 210 269 210 178 268 176"/>
+      </g>
+      <!-- OneLake -->
+      <g>
+        <circle cx="322" cy="170" r="56" fill="url(#lakeGrad)" opacity=".16"/>
+        <circle cx="322" cy="170" r="42" fill="#132840" stroke="url(#lakeGrad)" stroke-width="2"/>
+        <text x="322" y="166" text-anchor="middle" font-size="12" fill="#2BDCC9" font-weight="500">OneLake</text>
+        <text x="322" y="182" text-anchor="middle" font-size="9" fill="#8FA3B4">Fabric</text>
+      </g>
+      <!-- flows out -->
+      <g stroke="#2BDCC9" stroke-width="1.6" fill="none" opacity=".8">
+        <path class="flow" d="M362 152 C 410 130 415 92 448 92"/>
+        <path class="flow" d="M366 170 C 410 170 415 170 448 170"/>
+        <path class="flow" d="M362 188 C 410 210 415 248 448 248"/>
+      </g>
+      <!-- outputs -->
+      <g font-size="10.5" fill="#8FA3B4">
+        <rect x="410" y="75" width="98" height="34" rx="8" fill="#132840" stroke="rgba(43,220,201,.4)"/><text x="459" y="96" text-anchor="middle">Power BI</text>
+        <rect x="410" y="153" width="98" height="34" rx="8" fill="#132840" stroke="rgba(43,220,201,.4)"/><text x="459" y="174" text-anchor="middle">Copilot / AI</text>
+        <rect x="410" y="231" width="98" height="34" rx="8" fill="#132840" stroke="rgba(43,220,201,.4)"/><text x="459" y="252" text-anchor="middle">Data Activator</text>
+      </g>
+      <!-- governance band -->
+      <g>
+        <rect x="86" y="330" width="360" height="40" rx="10" fill="none" stroke="rgba(155,190,220,.3)" stroke-dasharray="4 5"/>
+        <text x="266" y="355" text-anchor="middle" font-size="11" fill="#8FA3B4">Governed end-to-end · Microsoft Purview · CI/CD · RBAC</text>
+        <path d="M266 330 L266 300" stroke="rgba(155,190,220,.3)" stroke-dasharray="4 5"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- ============ CAPABILITIES ============ -->
+<section id="capabilities">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What I do</span>
+      <h2>Platform capabilities, end to end</h2>
+      <p>From the first landing zone to self-service dashboards — one architect accountable for the whole path.</p>
+    </div>
+    <div class="cap-grid">
+      <div class="cap"><span class="tag">Fabric platform</span><h3>Microsoft Fabric Architecture</h3><p>Enterprise Fabric adoption: OneLake, Lakehouse, Warehouse, pipelines, PySpark notebooks, Mirroring, Shortcuts, Eventstreams, and domain-driven workspace design.</p></div>
+      <div class="cap"><span class="tag">Governance</span><h3>Purview Data Governance</h3><p>Data catalog, lineage tracking, business glossary, classification, and RBAC / row-level security across 100+ enterprise data sources.</p></div>
+      <div class="cap"><span class="tag">DevOps</span><h3>CI/CD for Data Platforms</h3><p>Git-based source control (Azure Repos, GitHub), branching strategies, pull-request governance, and deployment pipelines across DEV, UAT, and PROD.</p></div>
+      <div class="cap"><span class="tag">Integration</span><h3>Metadata-Driven Ingestion</h3><p>Parameterized frameworks ingesting APIs, databases, files, and cloud storage — incremental loads, Dataflows Gen2, and variable-driven environment promotion.</p></div>
+      <div class="cap"><span class="tag">Migration</span><h3>Legacy ETL Modernization</h3><p>End-to-end migrations from SSIS and on-prem SQL Server to ADF, Synapse, and Fabric — cutting infrastructure cost and improving reliability.</p></div>
+      <div class="cap"><span class="tag">Cloud & hybrid</span><h3>Hybrid Cloud Connectivity</h3><p>Azure VNet, VPN gateways, NSGs, on-prem data gateways, AWS S3 integration, Azure Monitor and Log Analytics observability.</p></div>
+      <div class="cap"><span class="tag">BI & AI</span><h3>Analytics & Copilot</h3><p>Power BI, paginated reports, semantic models, and Copilot-assisted analytics that put natural-language insights in stakeholders' hands.</p></div>
+      <div class="cap"><span class="tag">Database</span><h3>SQL Server Administration</h3><p>Always On availability groups, failover clustering, performance tuning, partitioning, and DR for databases from 1 GB to 14 TB.</p></div>
+      <div class="cap"><span class="tag">Automation</span><h3>Ops Automation & Monitoring</h3><p>PowerShell, Power Automate, Azure Runbooks, FUAM and capacity-metrics dashboards, proactive alerting on gateways and outages.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEDALLION / APPROACH ============ -->
+<section id="approach" class="medallion">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" style="color:var(--teal-bright)">How I build</span>
+      <h2>Medallion architecture, governed by design</h2>
+      <p>Every platform I deliver moves data through disciplined layers — raw to refined to business-ready — with governance and CI/CD wrapped around all three.</p>
+    </div>
+    <div class="med-grid">
+      <div class="med bronze"><span class="m-label">Bronze · Raw</span><h3>Land everything, lose nothing</h3><p>Metadata-driven pipelines and parameterized notebooks ingest from APIs, databases, files, and cloud storage into OneLake — with Mirroring and Shortcuts for near-real-time sync.</p></div>
+      <div class="med silver"><span class="m-label">Silver · Refined</span><h3>Cleanse, conform, connect</h3><p>PySpark transformations standardize and validate data across domains, with Data Activator alerting on quality issues before they reach the business.</p></div>
+      <div class="med gold"><span class="m-label">Gold · Business-ready</span><h3>Insights people can act on</h3><p>Curated warehouse models feed Power BI, paginated reports, and Copilot experiences — self-service analytics for stakeholders, governed by Purview.</p></div>
+    </div>
+    <p class="med-note">source → <b>bronze</b> → <b>silver</b> → <b>gold</b> → decision · versioned in Git · promoted DEV → UAT → PROD</p>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Track record</span>
+      <h2>Enterprise engagements</h2>
+      <p>Senior Data Architect / Data Lead at SLK America since 2010, embedded with enterprise clients.</p>
+    </div>
+    <div class="timeline">
+      <article class="job">
+        <span class="dates">Aug 2023 — Present</span>
+        <h3>Microsoft Fabric — Enterprise AI Data Analytics Platform</h3>
+        <p class="org">Fischer Homes · via SLK America</p>
+        <ul>
+          <li>Led enterprise-wide Fabric adoption, consolidating storage, compute, and governance onto one platform and retiring fragmented legacy tools.</li>
+          <li>Architected a domain-driven federated governance model with secure, business-aligned workspaces.</li>
+          <li>Implemented Microsoft Purview across 100+ sources: catalog, lineage, glossary, and classification.</li>
+          <li>Built CI/CD deployment pipelines with Git branching, pull-request governance, and rollback across DEV / UAT / PROD.</li>
+          <li>Engineered metadata-driven ingestion into the Bronze layer; integrated Dataverse, PostgreSQL, Azure SQL, Cosmos DB, AWS S3, and on-prem systems via Mirroring and Shortcuts.</li>
+          <li>Deployed Data Activator alerting, FUAM and capacity dashboards, and Copilot-assisted analytics for business stakeholders.</li>
+        </ul>
+        <div class="chips"><span class="chip">Fabric</span><span class="chip">OneLake</span><span class="chip">Purview</span><span class="chip">PySpark</span><span class="chip">CI/CD</span><span class="chip">Copilot</span></div>
+      </article>
+      <article class="job">
+        <span class="dates">Oct 2018 — Aug 2023</span>
+        <h3>EDW Support & SSIS/ETL Migration to ADF & Azure Synapse</h3>
+        <p class="org">Hussmann · via SLK America</p>
+        <ul>
+          <li>Led end-to-end migration of on-prem SSIS workloads to Azure Data Factory and Synapse — lower infrastructure cost, more reliable pipelines.</li>
+          <li>Established Purview governance: catalog, mapping, lineage, glossary, and data products.</li>
+          <li>Delivered Azure cost optimization through right-sizing, reserved capacity, and autoscaling policies.</li>
+          <li>Ran centralized observability with Azure Monitor and Log Analytics; supported daily EDW operations for multiple business units.</li>
+        </ul>
+        <div class="chips"><span class="chip">ADF</span><span class="chip">Synapse</span><span class="chip">SSIS</span><span class="chip">Purview</span><span class="chip">Power BI</span></div>
+      </article>
+      <article class="job">
+        <span class="dates">May 2010 — Oct 2018</span>
+        <h3>Global Data Warehouse — Design & Administration</h3>
+        <p class="org">Emerson · via SLK America</p>
+        <ul>
+          <li>Managed a global EDW platform: SSIS packages, SQL Server databases from 1 GB to 14 TB, and daily ETL for 100+ applications.</li>
+          <li>Led migrations from on-prem SQL Server to Azure SQL; implemented Always On AGs, failover clustering, and geo-replication for HA/DR.</li>
+          <li>Automated administration with PowerShell, Agent jobs, and SSIS — cutting manual effort by 40%.</li>
+          <li>Built Power BI and SSRS reporting integrating Oracle, DB2, flat-file, and Excel sources.</li>
+        </ul>
+        <div class="chips"><span class="chip">SQL Server</span><span class="chip">Always On</span><span class="chip">Azure SQL</span><span class="chip">PowerShell</span><span class="chip">SSRS</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATIONS ============ -->
+<section id="certifications" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Credentials</span>
+      <h2>Certifications & education</h2>
+    </div>
+    <div class="cert-grid">
+      <div class="cert"><span class="mono">Microsoft Certified</span><h3>Azure Data Engineer Associate</h3></div>
+      <div class="cert"><span class="mono">Microsoft Certified</span><h3>Azure Database Administrator Associate</h3></div>
+      <div class="cert"><span class="mono">Education</span><h3>Master's in Computer Science (2006 – 2009)</h3></div>
+      <div class="cert"><span class="mono">Role</span><h3>Senior Data Architect / Data Lead, SLK America (2010 – Present)</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--teal-bright)">Contact</span>
+    <h2>Let's modernize your data platform</h2>
+    <p>Planning a Fabric adoption, a Purview rollout, or a migration off legacy ETL? I'd be glad to talk through it.</p>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="mailto:devineni.hanuman@gmail.com">Email me</a>
+      <a class="btn btn-ghost" href="tel:+18597430552">Call 859-743-0552</a>
+    </div>
+    <p class="mono-line"><a href="mailto:devineni.hanuman@gmail.com">devineni.hanuman@gmail.com</a> · Cincinnati, KY</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 Hanuman Devineni · data<b>dev</b>.in · Built for the modern data stack</p>
+</footer>
+
+</body>
+</html>
